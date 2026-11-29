@@ -46,3 +46,21 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig("ecarts_zones.png")
 plt.show()
+
+# 4. Profil horaire moyen
+heure_locale = df.index.tz_convert("Europe/Stockholm").hour
+profil = df[["DK_1", "SE_3", "NO_2", "FI"]].groupby(heure_locale).mean()
+profil.index.name = "heure_locale"
+
+print("Prix moyen par heure de la journée (EUR/MWh) :")
+print(profil.round(1))
+
+profil.plot(figsize=(10, 5), marker="o")
+plt.title("Profil horaire moyen du prix day-ahead (heure d'Europe centrale)")
+plt.xlabel("Heure de la journée")
+plt.ylabel("EUR/MWh")
+plt.xticks(range(0, 24))
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig("profil_horaire.png")
+plt.show()
